@@ -1,10 +1,11 @@
 <?php
-$host = getenv('DB_HOST') ?: '127.0.0.1';
-$user = getenv('DB_USER') ?: 'root';
-$pass = getenv('DB_PASS') ?: '';
-$db   = getenv('DB_NAME') ?: 'parrainage_app';
+$servername = getenv('DB_HOST') ?: '127.0.0.1';
+$username   = getenv('DB_USER') ?: 'root';
+$password   = getenv('DB_PASS') !== false ? getenv('DB_PASS') : '';
+$dbname     = getenv('DB_NAME') ?: 'parrainage_app';
 
-$conn = new mysqli($host, $user, $pass, $db);
+// Create connection
+$conn = new mysqli($servername, $username, $password, $dbname);
 
 // Check connection
 if ($conn->connect_error) {
@@ -114,7 +115,7 @@ $conn->close();
                     <select id="filiere" name="filiere" class="form-control" onchange="loadParcours(this.value)">
                         <option value="">Sélectionner une filière</option>
                         <?php
-                        if ($filiere_result->num_rows > 0) {
+                        if ($filiere_result && $filiere_result->num_rows > 0) {
                             while($row = $filiere_result->fetch_assoc()) {
                                 echo "<option value='" . $row["id"] . "'>" . $row["nom"] . "</option>";
                             }
